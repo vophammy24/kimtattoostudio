@@ -1,0 +1,79 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-padding-top: calc(var(--header-height, var(--header-min-height)) + 16px); }
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 15px/1.65 var(--sans);
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; color: inherit; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .25em; }
+p, h1, h2, h3, figure { margin: 0; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(40px, 6.25vw, 72px); line-height: 1.11; letter-spacing: -.02em; }
+h2 { font-size: clamp(32px, 4.5vw, 48px); line-height: 1.17; letter-spacing: -.015em; }
+h3 { font-size: 22px; line-height: 1.35; }
+h1 em, h2 em { color: var(--accent-text); }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+[tabindex='-1']:focus:not(:focus-visible) { outline: none; }
+
+.container {
+  width: min(1440px, calc(100% - 2 * var(--margin)));
+  margin-inline: auto;
+}
+
+.section { padding-block: var(--section-gap); }
+
+.eyebrow {
+  color: var(--accent-text);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px clamp(18px, 3vw, 36px);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.45;
+  letter-spacing: .11em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+.button-primary { background: var(--accent); color: var(--cta-ink); }
+.button-primary:hover { background: var(--cta-hover); box-shadow: 0 0 20px var(--glow); }
+
+.button-ghost {
+  color: var(--image-ink);
+  background: rgba(25, 22, 19, .8);
+  border-color: #aa9982;
+}
+
+.button-ghost:hover { border-color: var(--image-accent); background: #352e25; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

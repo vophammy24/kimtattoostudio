@@ -1,0 +1,47 @@
+/* Crop windows in the original 1200 × 896 sheet. */
+.kim-brand-logo {
+  --kim-logo-ratio: 220 / 184;
+  --kim-logo-size: 545.4545% 486.9565%;
+  --kim-logo-position: 70.2041% 18.2584%;
+  --kim-logo-radius: 4px;
+  display: inline-block;
+  flex: none;
+  block-size: var(--kim-logo-height, 38px);
+  aspect-ratio: var(--kim-logo-ratio);
+  border-radius: var(--kim-logo-radius);
+  background: #080808 url('/images/kim-logo-sheet.webp') var(--kim-logo-position) / var(--kim-logo-size) no-repeat;
+}
+
+[data-theme='light'] :is(.kim-brand-logo--navbar, .kim-brand-logo--footer) {
+  --kim-logo-ratio: 1;
+  --kim-logo-size: 425.5319% 317.7305%;
+  --kim-logo-position: 10.2397% 15.6352%;
+  --kim-logo-radius: 50%;
+}
+
+.kim-brand-logo--hero { display: none; }
+.kim-brand-logo--footer { --kim-logo-height: clamp(56px, 7vw, 78px); }
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border-radius: 6px;
+}
+
+@media (max-width: 767px) {
+  .kim-brand-logo--navbar { --kim-logo-height: 34px; }
+}
+
+@media (min-width: 768px) {
+  .kim-brand-logo--hero {
+    --kim-logo-height: clamp(150px, 16.5vw, 222px);
+    display: block;
+    margin: 0 auto 12px;
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent),
+      linear-gradient(transparent, #000 6%, #000 94%, transparent);
+    mask-composite: intersect;
+  }
+}
