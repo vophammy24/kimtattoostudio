@@ -11,4 +11,10 @@
 .policy h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 8px; }
 .policy section p { color: var(--muted); }
 
+@media (max-width: 420px) {
+  .policy h1 { font-size: clamp(30px, 9vw, 38px); }
+  .policy-draft { margin-block: 18px 24px; }
+  .policy section + section { margin-top: 22px; }
+}
+
 .text-link:hover { color: var(--accent-text); text-decoration: underline; }

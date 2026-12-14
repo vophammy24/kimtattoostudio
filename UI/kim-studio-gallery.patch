@@ -1,0 +1,186 @@
+diff --git a/UI/src/features/landing/landing.css b/UI/src/features/landing/landing.css
+index 3c5a139..05fd307 100644
+--- a/UI/src/features/landing/landing.css
++++ b/UI/src/features/landing/landing.css
+@@ -92,6 +92,30 @@
+ .section-heading .eyebrow { margin-top: 16px; }
+ .gallery h2 { font-size: clamp(32px, 5.15vw, 64px); }
+ 
++.gallery-filters {
++  display: flex;
++  flex-wrap: wrap;
++  justify-content: center;
++  gap: 8px;
++  margin-bottom: 24px;
++}
++
++.gallery-filters button, .gallery-preview-header button {
++  min-height: 44px;
++  padding: 6px 16px;
++  border: 1px solid var(--control-line);
++  border-radius: 999px;
++  background: var(--surface);
++  color: var(--ink);
++}
++
++.gallery-filters button[aria-pressed='true'] {
++  border-color: var(--accent-text);
++  background: var(--surface-raised);
++  color: var(--accent-text);
++  font-weight: 700;
++}
++
+ .gallery-grid {
+   display: grid;
+   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+@@ -140,6 +164,52 @@
+ .gallery-card p { margin-top: 4px; font-size: 13px; }
+ .gallery-card:hover img { filter: saturate(1); transform: scale(1.035); }
+ 
++.gallery-preview-trigger {
++  position: absolute;
++  inset: 0;
++  z-index: 2;
++  display: flex;
++  justify-content: end;
++  align-items: start;
++  padding: 12px;
++  border: 0;
++  background: transparent;
++  color: var(--image-ink);
++}
++
++.gallery-preview-trigger span {
++  padding: 6px 11px;
++  border-radius: 999px;
++  background: #251e18;
++  font-size: 12px;
++}
++
++.gallery-preview-trigger:focus-visible {
++  outline: 2px solid var(--image-accent);
++  outline-offset: -5px;
++  border-radius: inherit;
++}
++
++.gallery-grid.gallery-grid-filtered {
++  grid-template-columns: minmax(0, 1fr);
++  width: min(100%, 400px);
++  margin-inline: auto;
++}
++
++.gallery-grid-filtered .gallery-card { grid-column: 1; }
++
++.gallery-preview { width: min(560px, calc(100% - 24px)); }
++.gallery-preview-header {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: 16px;
++  padding: 12px 16px;
++}
++.gallery-preview-header button { min-width: 44px; padding: 0; font-size: 24px; }
++.gallery-preview img { width: 100%; height: min(62vh, 620px); object-fit: contain; background: #171310; }
++.gallery-preview figcaption { padding: 10px 16px 14px; color: var(--muted); }
++
+ .reviews {
+   background: var(--surface);
+   border-block: 1px solid var(--line);
+diff --git a/UI/src/features/landing/sections/StylesSection.jsx b/UI/src/features/landing/sections/StylesSection.jsx
+index 1822e4e..9976944 100644
+--- a/UI/src/features/landing/sections/StylesSection.jsx
++++ b/UI/src/features/landing/sections/StylesSection.jsx
+@@ -1,17 +1,39 @@
+-import React from 'react';
++import React, { useLayoutEffect, useRef, useState } from 'react';
+ import Heading from '../../../components/Heading.jsx';
+ import { media } from '../../../sitePaths.js';
+ import { styleIds, styleNames } from '../../../i18n/content.js';
+ 
+ export default function StylesSection({ t }) {
++  const [filter, setFilter] = useState('');
++  const [preview, setPreview] = useState(null);
++  const dialog = useRef(null);
++  const visibleStyles = filter ? [filter] : styleIds;
++
++  useLayoutEffect(() => {
++    if (preview) dialog.current.showModal();
++  }, [preview]);
++
++  function showPreview(event, id) {
++    event.currentTarget.focus();
++    setPreview(id);
++  }
++
+   return (
+     <section id="styles" tabIndex={-1} className="section container gallery">
+       <div className="section-heading">
+         <Heading {...t.gallery} />
+         <p className="eyebrow">{t.demoImage}</p>
+       </div>
+-      <div className="gallery-grid">
+-        {styleIds.map((id) => {
++      <div className="gallery-filters" role="group" aria-label={t.gallery.filterLabel}>
++        <button type="button" aria-pressed={!filter} onClick={() => setFilter('')}>{t.gallery.allStyles}</button>
++        {styleIds.map((id) => (
++          <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}>
++            {styleNames[id]}
++          </button>
++        ))}
++      </div>
++      <div className={filter ? 'gallery-grid gallery-grid-filtered' : 'gallery-grid'}>
++        {visibleStyles.map((id) => {
+           const [description, alt] = t.gallery.examples[id];
+           return (
+             <figure key={id} className="gallery-card">
+@@ -20,10 +42,28 @@ export default function StylesSection({ t }) {
+                 <h3>{styleNames[id]}</h3>
+                 <p>{description}</p>
+               </figcaption>
++              <button type="button" className="gallery-preview-trigger"
++                aria-label={`${t.gallery.viewImage} · ${styleNames[id]}`}
++                onClick={(event) => showPreview(event, id)}>
++                <span aria-hidden="true">{t.gallery.viewImage}</span>
++              </button>
+             </figure>
+           );
+         })}
+       </div>
++      <dialog ref={dialog} className="gallery-preview" aria-labelledby="gallery-preview-title"
++        onClose={() => setPreview(null)}>
++        <div className="gallery-preview-header">
++          <h3 id="gallery-preview-title">{preview && styleNames[preview]}</h3>
++          <button type="button" aria-label={t.gallery.closeImage} onClick={() => dialog.current.close()}>×</button>
++        </div>
++        {preview && (
++          <figure>
++            <img src={media(preview)} alt={t.gallery.examples[preview][1]} width="640" height="800" />
++            <figcaption>{t.gallery.examples[preview][0]} · {t.demoImage}</figcaption>
++          </figure>
++        )}
++      </dialog>
+     </section>
+   );
+ }
+diff --git a/UI/src/i18n/content.js b/UI/src/i18n/content.js
+index e42dac5..c1acda9 100644
+--- a/UI/src/i18n/content.js
++++ b/UI/src/i18n/content.js
+@@ -26,6 +26,8 @@ export const copy = {
+     },
+     gallery: {
+       first: 'Khám phá', second: 'phong cách xăm',
++      filterLabel: 'Lọc hình theo phong cách', allStyles: 'Tất cả',
++      viewImage: 'Xem ảnh', closeImage: 'Đóng ảnh',
+       examples: {
+         fineline: ['Nét mảnh, chi tiết tinh tế', 'Hình xăm nhánh lá bằng nét mảnh trên cẳng tay'],
+         lettering: ['Dấu ấn của câu chữ', 'Một từ viết tay được xăm trên cẳng tay'],
+@@ -87,6 +89,8 @@ export const copy = {
+     },
+     gallery: {
+       first: 'Explore our', second: 'tattoo styles',
++      filterLabel: 'Filter by tattoo style', allStyles: 'All styles',
++      viewImage: 'View image', closeImage: 'Close image',
+       examples: {
+         fineline: ['Delicate lines, subtle detail', 'Fine-line botanical sprig tattoo on a forearm'],
+         lettering: ['Words with a personal meaning', 'Handwritten word tattooed on a forearm'],

@@ -7,72 +7,76 @@
 
 .appointment-panel p { margin-top: 14px; max-width: 56ch; }
 .appointment-panel .button { margin-top: 26px; }
-.contact { border-top: 1px solid var(--line); margin-top: 30px; padding: 20px 0 0; }
-.contact p { margin-top: 6px; }
+.appointment-panel p { color: var(--muted); }
 
-.appointment-panel p, .contact p { color: var(--muted); }
-
-body:has(dialog[open]) { overflow: hidden; }
-dialog {
-  color: var(--ink);
-  background: var(--canvas);
-  border: 1px solid var(--control-line);
-  border-radius: 24px;
-  padding: 0;
-  width: min(640px, calc(100% - 24px));
-  max-height: calc(100% - 24px);
-  overscroll-behavior: contain;
+.booking-page {
+  max-width: 800px;
+  padding-block: clamp(28px, 6vw, 72px);
 }
 
-dialog::backdrop { background: rgba(12, 10, 9, .75); }
-.dialog-content { padding: clamp(20px, 5vw, 38px); }
-.dialog-content > h2 { font-size: clamp(27px, 5vw, 38px); padding-right: 40px; text-wrap: wrap; }
-.dialog-content > p { color: var(--muted); margin: 10px 0 20px; }
-
-.dialog-close {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  line-height: 1;
-  font-size: 26px;
-  border: 1px solid var(--control-line);
-  border-radius: 999px;
+.booking-panel {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(18px, 5vw, 48px);
   background: var(--surface);
 }
 
-.dialog-close:focus-visible { outline-color: var(--focus); }
+.booking-panel h1 { font-size: clamp(32px, 5vw, 54px); }
+.booking-intro { color: var(--muted); margin: 10px 0 26px; }
 
 .booking-form { display: grid; gap: 14px; }
 .field { min-width: 0; }
 .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.field label > span { color: var(--muted); font-weight: 400; }
 
-.field :is(input, select, textarea) {
+.field :is(input:not([type='checkbox']), select, textarea) {
   display: block;
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--control-line);
   border-radius: 14px;
-  background: var(--surface);
+  background: var(--canvas);
   color: var(--ink);
   font-size: 16px;
 }
 
 .field textarea { resize: vertical; }
+.field input[type='file'] { overflow: hidden; }
 .field :is(input, select, textarea):focus-visible { outline-offset: 1px; box-shadow: 0 0 8px var(--glow); }
 .field [aria-invalid='true'] { border-color: var(--error); }
 .field-error { color: var(--error); font-size: 13px; margin-top: 4px; }
 .form-submit { justify-self: start; }
-.form-status:empty { margin-top: -14px; }
+.booking-form :disabled { opacity: .7; }
+.field .booking-consent { display: flex; align-items: flex-start; gap: 9px; cursor: pointer; }
+.booking-consent input { flex: none; inline-size: 18px; block-size: 18px; margin: 2px 0 0; accent-color: var(--accent-text); }
+.booking-consent input[aria-invalid='true'] { outline: 1px solid var(--error); }
+.booking-privacy { color: var(--accent-text); font-size: 13px; }
+.form-status:empty { display: none; }
 .form-status { color: var(--accent-text); }
+.booking-receipt {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--canvas);
+  overflow-wrap: anywhere;
+}
+.booking-receipt span { color: var(--muted); font-size: 13px; }
+.booking-previews { padding: 0; margin: 10px 0 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; }
+.booking-previews li { display: grid; justify-items: start; gap: 4px; min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+.booking-previews img { border-radius: 6px; object-fit: cover; }
+.booking-previews button { min-height: 36px; border: 1px solid var(--line); border-radius: 6px; background: var(--canvas); }
 
 @media (min-width: 520px) {
   .booking-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .field-idea, .form-status { grid-column: 1 / -1; }
-  .form-submit { align-self: end; }
+  .field-description, .field-references, .field-consent, .form-status { grid-column: 1 / -1; }
+}
+
+@media (max-width: 420px) {
+  .booking-page { width: calc(100% - 24px); }
+  .booking-panel { border-radius: 16px; }
+  .booking-intro { margin-bottom: 20px; }
 }

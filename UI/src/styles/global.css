@@ -19,6 +19,7 @@ h1, h2, h3 {
   font-family: var(--serif);
   font-weight: 400;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 h1 { font-size: clamp(40px, 6.25vw, 72px); line-height: 1.11; letter-spacing: -.02em; }
@@ -73,6 +74,28 @@ h1 em, h2 em { color: var(--accent-text); }
 }
 
 .button-ghost:hover { border-color: var(--image-accent); background: #352e25; }
+
+.page-top { position: absolute; inset-block-start: 0; }
+.page-top:focus { outline: 0; }
+.back-to-top {
+  position: fixed;
+  z-index: 4;
+  inset-inline-end: max(12px, env(safe-area-inset-right));
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--control-line);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .16);
+  color: var(--accent-text);
+  font-size: 24px;
+  line-height: 1;
+}
+.back-to-top:hover { background: var(--surface-raised); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }

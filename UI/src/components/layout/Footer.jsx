@@ -1,7 +1,7 @@
 import React from 'react';
 import BrandHomeLink from '../brand/BrandHomeLink.jsx';
 import Navigation from './Navigation.jsx';
-import { policyLink } from '../../sitePaths.js';
+import { homeLink, policyLink } from '../../sitePaths.js';
 
 export default function Footer({ t, page }) {
   return (
@@ -16,8 +16,7 @@ export default function Footer({ t, page }) {
           <nav aria-label={t.labels.footerNav}><Navigation t={t} page={page} /></nav>
         </div>
         <div>
-          <h2 className="eyebrow">{t.footer.contact}</h2>
-          <p>{t.appointment.pending}</p>
+          <h2 className="eyebrow"><a href={homeLink(page, 'contact')}>{t.contact.title}</a></h2>
         </div>
         <div>
           <h2 className="eyebrow">{t.footer.legal}</h2>

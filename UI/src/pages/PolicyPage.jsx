@@ -11,7 +11,6 @@ export default function PolicyPage({ t, page, preferences }) {
       <main id="main" tabIndex={-1} className="section container policy">
         <a className="text-link" href={base}><span aria-hidden="true">← </span>{t.policies.back}</a>
         <h1>{policy.title}</h1>
-        <p className="policy-draft">{t.policies.draft}</p>
         {policy.sections.map(([title, paragraph]) => (
           <section key={title}><h2>{title}</h2><p>{paragraph}</p></section>
         ))}

@@ -118,13 +118,13 @@
     overflow: visible;
   }
 
-  .primary-nav a[href$='#appointment'] {
+  .primary-nav .nav-booking {
     position: relative;
     padding-inline: 10px;
     color: var(--accent-text);
   }
 
-  .primary-nav a[href$='#appointment']::before {
+  .primary-nav .nav-booking::before {
     position: absolute;
     inset: 8px 0;
     border: 1px solid var(--accent-text);

@@ -1,0 +1,121 @@
+.admin-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.admin-header-inner, .admin-controls, .admin-toolbar, .admin-update {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-header-inner {
+  min-height: var(--header-min-height);
+  justify-content: space-between;
+}
+
+.admin-main {
+  max-width: 1120px;
+  padding-block: clamp(36px, 6vw, 72px);
+}
+
+.admin-main h1 {
+  margin-bottom: 28px;
+  font-size: clamp(34px, 5vw, 56px);
+}
+
+.admin-login {
+  display: grid;
+  gap: 18px;
+  max-width: 420px;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.admin-login label, .admin-toolbar label { display: grid; gap: 6px; }
+
+.admin-main :is(input, select), .admin-button {
+  min-height: 44px;
+  padding: 7px 12px;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.admin-main input { inline-size: 100%; }
+.admin-main :is(input, select, fieldset) { min-inline-size: 0; max-inline-size: 100%; }
+.admin-button:enabled:hover { background: var(--surface-raised); }
+:is(.admin-main, .admin-header) :disabled { cursor: default; opacity: .65; }
+
+.admin-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 134px), 1fr));
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.admin-counts div {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.admin-counts .admin-total { background: var(--surface-raised); }
+.admin-counts dt { color: var(--muted); font-size: 13px; }
+.admin-counts dd { margin: 0; font-size: 25px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.admin-toolbar { align-items: end; margin-bottom: 16px; }
+.admin-feedback { margin-block: 0 12px; color: var(--muted); }
+.admin-feedback[role='alert'] { color: var(--error); }
+
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.admin-table { width: 100%; border-collapse: collapse; text-align: start; }
+.admin-table :is(th, td) { padding: 10px 14px; text-align: start; vertical-align: middle; }
+.admin-table thead { background: var(--surface); }
+.admin-table tbody tr { border-top: 1px solid var(--line); }
+.admin-table tbody th { min-width: 140px; font-size: 13px; font-weight: 550; overflow-wrap: anywhere; }
+.admin-table td { min-width: 105px; }
+.admin-update { flex-wrap: wrap; gap: 6px; }
+.admin-update select { max-inline-size: 100%; }
+.admin-more, .admin-retry button { margin-top: 14px; }
+
+.admin-detail-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.admin-detail-grid { display: grid; align-items: start; gap: 14px; }
+.admin-detail-panel { min-width: 0; padding: clamp(16px, 3vw, 26px); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.admin-detail-panel h2 { font-size: clamp(22px, 3vw, 28px); }
+.admin-detail-fields { display: grid; gap: 10px; margin: 16px 0; }
+.admin-detail-fields dt { color: var(--muted); font-size: 13px; }
+.admin-detail-fields dd { margin: 0; overflow-wrap: anywhere; }
+.admin-description { white-space: pre-wrap; }
+.admin-portfolio-form { margin-top: 14px; }
+.admin-portfolio-form img { width: 140px; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.admin-portfolio-form fieldset { display: grid; gap: 10px; min-width: 0; margin: 10px 0; padding: 0; border: 0; }
+.admin-portfolio-form label { display: grid; gap: 4px; }
+.admin-portfolio-form .admin-publish { display: flex; align-items: center; gap: 6px; }
+.admin-publish input { min-height: auto; width: auto; }
+.admin-portfolio-form button { justify-self: start; }
+.admin-reference-grid { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+.admin-reference-grid img { width: 105px; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+
+@media (min-width: 760px) {
+  .admin-detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .admin-controls { gap: 6px; flex-wrap: wrap; justify-content: end; }
+  .admin-toolbar, .admin-detail-toolbar { flex-wrap: wrap; }
+  .admin-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-counts .admin-total { grid-column: 1 / -1; }
+  .admin-table :is(th, td) { padding-inline: 8px; }
+  .admin-table tbody th { min-width: 104px; }
+  .admin-table td { min-width: 80px; }
+  .admin-table thead { font-size: 13px; }
+}

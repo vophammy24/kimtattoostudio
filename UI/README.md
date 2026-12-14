@@ -1,6 +1,6 @@
 # KIM TATTOO STUDIO
 
-A local React and plain CSS preview with Vietnamese and English copy, light and dark themes, and a browser-only appointment form. The preview includes the landing page and static pages at `/privacy/` and `/terms/`.
+A React and plain CSS site with Vietnamese and English copy, light and dark themes, an appointment request form and a public tattoo gallery. The build includes `/styles/`, individual style pages, `/booking/`, `/admin/`, `/privacy/` and `/terms/`.
 
 ## Run locally
 
@@ -11,6 +11,8 @@ npm ci
 npm run dev
 ```
 
+Run the [backend](../Backend/README.md) in a separate terminal for booking, gallery and admin. Vite proxies `/api/v1` to `http://127.0.0.1:3001` by default.
+
 Build and serve the production files locally:
 
 ```sh
@@ -18,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-Serve `dist/` from the site root with directory index support for the policy pages. No deployment was performed.
+Serve `dist/` from the site root with directory index support. On the same origin, route `/api/v1` to the backend.
 
 ## Source structure
 
@@ -30,8 +32,8 @@ Serve `dist/` from the site root with directory index support for the policy pag
 
 - `src/i18n/content.js` contains both languages, organized by section within each locale.
 - `src/styles/tokens.css` contains theme and responsive layout variables, and `src/styles/global.css` contains base type and shared styles. `src/App.jsx` owns preference changes after the startup script sets the initial values.
-- `public/images/` contains the labeled demo WebP files. The hero has 768 and 1536 px variants. The portrait and gallery files load as visitors approach them.
-- `public/images/kim-logo-sheet.webp` is the studio logo artwork. `src/components/brand/` contains the component and CSS for the compact and circular crops. `public/favicon.png` uses the circular badge from the same sheet.
+- `public/images/` contains the hero and labeled demo WebP files. The portrait and gallery files load as visitors approach them.
+- `public/images/logo.png` is the transparent studio logo used by `src/components/brand/` and as the site favicon.
 - The build serves Playfair Display and Plus Jakarta Sans WOFF2 files from its own origin, including Vietnamese subsets. The font licenses are in `public/`.
 
 | Role | Light · Nocturne Editorial | Dark · Soulful Nocturne |
@@ -61,7 +63,7 @@ The bundled photos were created with the built-in image generator and converted 
 
 </details>
 
-## Verification
+## Earlier static preview verification
 
 - Production build passed. The package has no lint or test script.
 - Refactor verification passed in Vite dev and production preview. In a 28-case comparison with the pre-refactor production build, 19 screenshots matched byte for byte. The other nine retained identical dimensions and averaged at most 0.08 levels of color difference per pixel on a 255-level scale.
